@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header id="profile" hidden>
+  <h1>User Details</h1>
+  <p id="details"></p>
+  <button id="logout">Logout</button>
+</header>
+  <main class="card">
+    <section id="home">
+      <h1>User Portal</h1>
+      <p>Log in to see your profile, or create a new account.</p>
+      <div class="row">
+        <button data-show="login">Login</button>
+        <button data-show="register" class="outline">Register</button>
+      </div>
+    </section>
+
+    <section id="register" hidden>
+      <h1>Create account</h1>
+      <form id="registerForm" method="post">
+        <label>Username <input name="username" required></label>
+        <label>Password <input name="password" type="password" required></label>
+        <div class="row">
+          <label>First name <input name="firstName" required></label>
+          <label>Last name <input name="lastName" required></label>
+        </div>
+        <div class="row">
+          <label>Date of birth <input name="dob" type="date" required></label>
+          <label>Phone number <input name="phone" inputmode="numeric" required></label>
+        </div>
+        <label>Address <input name="address1" required></label>
+        <label>Postal code <input name="postalCode" required></label>
+        <button type="submit">Submit</button>
+        <button type="button" data-show="home" class="outline">Back</button>
+      </form>
+    </section>
+
+    <section id="login" hidden>
+      <h1>Login</h1>
+      <form id="loginForm" method="post" novalidate>
+        <p id="loginError"></p>
+        <label>Username <input name="username" required></label>
+        <label>Password <input name="password" type="password" required></label>
+        <button type="submit">Login</button>
+        <button type="button" data-show="home" class="outline">Back</button>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+
+</html>
